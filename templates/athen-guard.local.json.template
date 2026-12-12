@@ -1,0 +1,15 @@
+{
+  "ownerLane": "intern-athen",
+  "author": "Tanagon492547",
+  "gitUser": "Tanagon492547",
+  "protectedPaths": [
+    "~/.config/athen-secrets/intern-athen",
+    "~/.config/gdrive/token.json",
+    "~/.git-credentials",
+    "/opt/projects/.env"
+  ],
+  "blockedCommitPatterns": [
+    "docs-state-work/"
+  ],
+  "extraSecretPatterns": []
+}

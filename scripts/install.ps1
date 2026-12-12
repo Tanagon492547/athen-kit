@@ -5,6 +5,8 @@ param(
     [switch]$Copy,
     [switch]$InitMachineRules,
     [string]$MachineRulesPath = (Join-Path $HOME "server_rules.md"),
+    [switch]$InitGuardConfig,
+    [string]$GuardConfigPath = (Join-Path $HOME ".athen-guard.local.json"),
     [switch]$Uninstall,
     [switch]$Help
 )
@@ -24,6 +26,8 @@ Options:
   -Copy                     Copy folders instead of creating directory junctions
   -InitMachineRules         Bootstrap fallback machine rules if target does not exist
   -MachineRulesPath <path>  Target path for -InitMachineRules (default: ~/server_rules.md)
+  -InitGuardConfig          Bootstrap personal lane/token guard config if it does not exist
+  -GuardConfigPath <path>   Target path for -InitGuardConfig (default: ~/.athen-guard.local.json)
   -Uninstall                Remove installed skill junctions/folders from target directories
   -Help                     Show this help message
 "@
@@ -112,6 +116,25 @@ if ($InitMachineRules) {
         }
         Copy-Item -Path $srcRules -Destination $MachineRulesPath
         Write-Host "[OK] Initialized fallback machine rules at $MachineRulesPath"
+    }
+}
+
+if ($InitGuardConfig) {
+    $srcGuard = Join-Path $RepoDir "templates\athen-guard.local.json.template"
+    $secretsDir = Join-Path $HOME ".config\athen-secrets"
+    if (-not (Test-Path $secretsDir)) {
+        New-Item -ItemType Directory -Path $secretsDir -Force | Out-Null
+    }
+    if (Test-Path $GuardConfigPath) {
+        Write-Host "[SKIP] Guard config already exists at $GuardConfigPath (not overwritten)."
+    } else {
+        $guardParent = Split-Path -Path $GuardConfigPath -Parent
+        if ($guardParent -and -not (Test-Path $guardParent)) {
+            New-Item -ItemType Directory -Path $guardParent -Force | Out-Null
+        }
+        Copy-Item -Path $srcGuard -Destination $GuardConfigPath
+        Write-Host "[OK] Initialized personal guard config at $GuardConfigPath"
+        Write-Host "     Edit ownerLane, author, gitUser, and protectedPaths for your lane."
     }
 }
 

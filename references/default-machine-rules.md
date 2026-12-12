@@ -17,8 +17,9 @@
    - จำกัดการทำงานพร้อมกันไม่ให้กิน RAM เกินงบ (หลีกเลี่ยงการเปิดหลาย heavy sessions ชนกัน และห้ามรัน build monorepo เต็มพร้อม E2E ในคราวเดียว)
    - ใช้ตัวจำกัด concurrency เสมอเมื่อมี (เช่น `pnpm --filter`, `turbo --concurrency=2`, `jest --maxWorkers=50%`) เพื่อกัน `earlyoom` ฆ่า process สำคัญ
    - หลีกเลี่ยงการทิ้ง background process ค้างโดยไม่ตั้งใจ และแจ้งเตือนทันทีเมื่อ CPU / RAM / Disk ของระบบเกิน **85%**
-5. **Secret & Permission Hygiene (Strict Owner-Only):**
-   - เก็บ secrets นอก git repo ด้วยสิทธิ์ owner-only (เช่น `chmod 600` และรัน lock script ของเครื่องหากมี) — **ห้าม** `chmod` หรือ `setfacl` เปิดกว้างให้กลุ่ม/คนอื่นอ่านได้
+5. **Secret & Permission Hygiene (Strict Owner-Only & Additive `$HOME` Vault):**
+   - เก็บ secrets นอก git repo ด้วยสิทธิ์ owner-only (โฟลเดอร์ `chmod 700`, ไฟล์ `chmod 600` และรัน lock script ของเครื่องหากมี) — **ห้าม** `chmod` หรือ `setfacl` เปิดกว้างให้กลุ่ม/คนอื่นอ่านได้
+   - **กรณีเครื่องมีกฎกลางอยู่แล้วแต่ "ไม่ได้ระบุวิธีเก็บ Token/Secret":** ให้ยึดกฎกลางของเครื่องทุกข้อ ห้ามแก้กฎกลางหรือแตะโฟลเดอร์กลางของทีม แล้วเสริมวิธีเก็บ Token ส่วนตัวเฉพาะใต้ `$HOME` ของตัวเองที่ **`~/.config/athen-secrets/<lane>/`** (`700`/`600`) พร้อมลงทะเบียน path ใน **`~/.athen-guard.local.json`** (`chmod 600` นอก Git) เพื่อให้ Hook ช่วยเฝ้าฝั่ง AI — และหากกฎกลางเพิ่มวิธีเก็บ Token ในอนาคต ให้ยึดกฎกลางเป็นหลักทันที
    - **ห้าม** แสดง Credential, Token, API Key หรือ Password เป็น plaintext ในคำตอบ (mask ด้วย `***` เสมอ) และห้ามบันทึกลงโค้ดหรือ commit
 6. **Git & Lane Safety:**
    - **Commit / Push เมื่อเอเธนส์ขอเท่านั้น** และ **ห้ามเปิดใช้งาน GitHub Actions / CI / Auto-deploy** เองโดยไม่ได้รับคำสั่ง — ให้ตรวจสอบด้วยคำสั่งเช็กในเครื่อง (เช่น lint, typecheck, test) แทน

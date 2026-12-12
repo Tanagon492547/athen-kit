@@ -11,6 +11,7 @@
 1. **ชั้นที่ 1 — กฎส่วนกลางของเครื่องจริง (Central Machine Rules):**
    - ตรวจหาไฟล์กฎกลางของเครื่องก่อนเสมอ (เช่น `/opt/projects/rawinlab-bootstrap/CLAUDE.md`, `~/server_rules.md` หรือไฟล์กฎของทีม)
    - หากมีและขัดแย้งกับกฎอื่น ให้ยึดความปลอดภัยของเครื่องส่วนกลางเป็นหลัก
+   - **กรณีมีกฎกลางแต่ไม่มีวิธีเก็บ Token/Secret ระบุไว้:** ยึดกฎกลางของเครื่องทุกข้อ ห้ามแก้กฎกลาง แล้วเสริมวิธีเก็บ Token ส่วนตัวใต้ `$HOME` เท่านั้น (`~/.config/athen-secrets/<lane>/` สิทธิ์ `700`/`600` + `~/.athen-guard.local.json`) โดยไม่กระทบไฟล์หรือกฎส่วนกลางของเครื่อง
 2. **ชั้นที่ 2 — Fallback กฎเครื่องตั้งต้น (`references/default-machine-rules.md`):**
    - **หากเครื่องนั้นยังไม่มีไฟล์กฎเครื่องส่วนกลาง** ให้ใช้กฎพื้นฐานจาก [references/default-machine-rules.md](./references/default-machine-rules.md) (ถอดพื้นฐานจากเครื่อง `dev-29`) แทนทันที
 3. **ชั้นที่ 3 — กฎเฉพาะโปรเจกต์ + กฎส่วนตัว (`CLAUDE.md` + `references/custom-rules.md`):**
@@ -41,7 +42,7 @@
 
 ## 4. Secret Shield & Git Hygiene
 
-- **Secret Shield:** ห้ามพิมพ์ Credential, Token, API Key, Password ออกมาเป็น plaintext (ต้อง mask ด้วย `***` เสมอ) และห้ามนำเข้า repo หรือ chat
+- **Secret Shield & Guard Hook (`hooks/athen-guard.mjs`):** ห้ามพิมพ์ Credential, Token, API Key, Password ออกมาเป็น plaintext (ต้อง mask ด้วย `***` เสมอ) และห้ามนำเข้า repo หรือ chat · สามารถเพิ่ม path ไฟล์ Token ส่วนตัว (เช่น Git token / Google Drive token) เข้า `~/.athen-guard.local.json` (`chmod 600` นอก Git) ให้ `SessionStart` + `PreToolUse` Hook ช่วยตรวจตัวตน Lane และดักกันหลุดได้ตลอดเวลา
 - **Git Discipline:**
   - Commit / Push **เมื่อเอเธนส์สั่งเท่านั้น** และห้ามเปิด GitHub Actions / CI auto-deploy เอง
   - ห้าม commit `docs-state-work/*`, `.env`, `.env.*`, `*.p12`, `*.tsbuildinfo`, `.omc/` เด็ดขาด

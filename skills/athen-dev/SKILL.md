@@ -25,6 +25,7 @@ description: >-
 1. **ชั้นที่ 1 — กฎส่วนกลางของเครื่องจริง (Central Machine Rules):**
    - ตรวจหาไฟล์กฎกลางของเครื่องที่กำลังทำงานอยู่ก่อนเสมอ (เช่น `/opt/projects/rawinlab-bootstrap/CLAUDE.md`, `~/server_rules.md` หรือไฟล์กฎกลางของทีม)
    - หากขัดแย้งกับกฎอื่น ให้ยึดกฎความปลอดภัยของเครื่องส่วนกลางเป็นหลัก
+   - **กรณีเครื่องมีกฎกลาง แต่ไม่ได้ระบุวิธีเก็บ Token/Secret:** ยึดกฎกลางของเครื่องทุกข้อ (ห้ามแก้กฎกลางหรือสร้างไฟล์ในพื้นที่ส่วนกลาง) แล้วประยุกต์ใช้วิธีเก็บ Token ของ `athen-kit` เสริมเฉพาะใต้ `$HOME` ของผู้ใช้ (`~/.config/athen-secrets/<lane>/` สิทธิ์ `700`/`600` + ลงทะเบียนใน `~/.athen-guard.local.json`) — หากกฎกลางกำหนดวิธีเก็บไว้แล้วหรือเพิ่มในอนาคต ให้ยึดกฎกลางเป็นหลักเสมอ
 2. **ชั้นที่ 2 — Fallback กฎเครื่องตั้งต้น (`dev-29` Baseline):**
    - **หากเครื่องนั้นยังไม่มีไฟล์กฎเครื่องส่วนกลาง** ให้โหลดและบังคับใช้ [../../references/default-machine-rules.md](../../references/default-machine-rules.md) เป็นกฎเครื่องแทนทันที
    - *(สรุปหลักกรณีเปิดใช้เฉพาะไฟล์ skill เดี่ยว: Decisions First, Code is Source of Truth, ห้ามชี้ prod DB, คุมงบ RAM 16GB/concurrency, Secret owner-only, Commit/Push เมื่อขอเท่านั้น, ห้ามเปิด GitHub Actions เอง)*
@@ -86,10 +87,11 @@ description: >-
 
 ความเรียบง่ายและโค้ดน้อย **ต้องไม่แลกมาด้วยความเสี่ยง** — ห้ามตัดทอนสิ่งต่อไปนี้เด็ดขาด:
 - **Safety Rails:** Input/trust-boundary validation, error handling ที่มีประโยชน์, auth/permission/CORS checks, และ accessibility พื้นฐาน
-- **Secret Shield:**
+- **Secret Shield & Per-Lane Guard (`~/.athen-guard.local.json`):**
   - เมื่อเอเธนส์ส่ง Credential, Token, API Key หรือ Password เพื่อทดสอบ: **ห้าม** แสดงค่าความลับออกมาแบบ Plaintext ในคำตอบเด็ดขาด (ต้อง Mask ด้วย `***` เสมอ)
   - **ห้าม** บันทึกลงโค้ด, Git commit, หรือไฟล์ชั่วคราวที่ไม่ได้ ignore
-  - ใช้ Environment Variable เฉพาะ Session หรือไฟล์ความลับนอก Repo / `.env` ที่อยู่ใน `.gitignore` เท่านั้น
+  - ใช้ Environment Variable เฉพาะ Session หรือไฟล์ความลับนอก Repo (ตามกฎกลางของเครื่อง หรือ `~/.config/athen-secrets/<lane>/` สิทธิ์ `chmod 600` หากกฎกลางไม่ได้กำหนด)
+  - เมื่อเอเธนส์เพิ่ม Token ส่วนตัวใหม่ใน Lane ตัวเอง (เช่น Git token / Google Drive token) ให้เพิ่ม path ลง `~/.athen-guard.local.json` (`chmod 600` นอก Git) เพื่อให้ Hook (`hooks/athen-guard.mjs`) บล็อกการเข้าถึงข้าม lane และกันหลุดเข้า Git อัตโนมัติ
   - เตือนทันทีหากพบข้อมูล Sensitive ในตำแหน่งที่ผู้ใช้อื่นบนเซิร์ฟเวอร์เข้าถึงได้
 
 ---

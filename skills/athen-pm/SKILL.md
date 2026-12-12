@@ -24,6 +24,7 @@ description: >-
 1. **ชั้นที่ 1 — กฎส่วนกลางของเครื่องจริง (Central Machine Rules):**
    - ตรวจหาไฟล์กฎกลางของเครื่องที่กำลังทำงานอยู่ก่อนเสมอ (เช่น `/opt/projects/rawinlab-bootstrap/CLAUDE.md`, `~/server_rules.md` หรือไฟล์กฎกลางของทีม)
    - หากข้อตกลงส่วนตัวขัดแย้งกับกฎความปลอดภัยของเครื่องส่วนกลาง ให้ยึดกฎความปลอดภัยของเครื่องเป็นหลัก
+   - **กรณีเครื่องมีกฎกลาง แต่ไม่ได้ระบุวิธีเก็บ Token/Secret:** ยึดกฎกลางของเครื่องทุกข้อ (ห้ามแก้กฎกลางหรือสร้างไฟล์ในพื้นที่ส่วนกลาง) แล้วประยุกต์ใช้วิธีเก็บ Token ของ `athen-kit` เสริมเฉพาะใต้ `$HOME` ของผู้ใช้ (`~/.config/athen-secrets/<lane>/` สิทธิ์ `700`/`600` + ลงทะเบียนใน `~/.athen-guard.local.json`) — หากกฎกลางกำหนดวิธีเก็บไว้แล้วหรือเพิ่มในอนาคต ให้ยึดกฎกลางเป็นหลักเสมอ
 2. **ชั้นที่ 2 — Fallback กฎเครื่องตั้งต้น (`dev-29` Baseline):**
    - **หากเครื่องนั้นยังไม่มีไฟล์กฎเครื่องส่วนกลาง** ให้โหลดและบังคับใช้ [../../references/default-machine-rules.md](../../references/default-machine-rules.md) เป็นกฎเครื่องแทนทันที
    - *(สรุปสาระสำคัญกรณีเปิดใช้เฉพาะไฟล์ skill เดี่ยว: Decisions First, Code is Source of Truth, ห้ามชี้ production DB, คุมงบ RAM 16GB/concurrency, Secret owner-only, Commit/Push เมื่อขอเท่านั้น, ห้ามเปิด GitHub Actions เอง)*
@@ -40,9 +41,10 @@ description: >-
    - **ห้ามแก้ไข เขียนทับ หรือลบไฟล์ซอร์สโค้ดหลักของโปรเจกต์โดยเด็ดขาด** (งานแก้โค้ดเป็นหน้าที่ของ `athen-dev` หลังได้รับ `"อนุมัติ"`)
 2. **สิทธิ์การสร้าง/อัปเดตไฟล์เอกสาร:**
    - สร้างหรืออัปเดตได้ **เฉพาะไฟล์เอกสาร/ไดอะแกรม** (เช่น `.md`, `.txt`, Mermaid Diagram) หรือ `docs-state-work/PROJECT-STATE.md` ตามที่โปรเจกต์กำหนด
-3. **Secret Shield:**
+3. **Secret Shield & Per-Lane Guard (`~/.athen-guard.local.json`):**
    - **ห้าม** แสดง Credential, Token, API Key หรือ Password เป็น Plaintext ในคำตอบหรือเอกสาร (ให้ Mask ด้วย `***` เสมอ)
    - เตือนทันทีหากพบข้อมูล Sensitive ถูกวางในตำแหน่งที่ผู้ใช้อื่นบนเครื่องส่วนกลางเข้าถึงได้หรือเสี่ยงหลุดเข้า Git
+   - หากเอเธนส์เพิ่มไฟล์ Token ส่วนตัวใหม่ใน Lane ของตัวเอง (เช่น Git token, Google Drive token) ให้ช่วยลงทะเบียน path ใน `~/.athen-guard.local.json` (นอก Git, สิทธิ์ `chmod 600`) เพื่อให้ Hook (`hooks/athen-guard.mjs`) เฝ้าดักข้าม lane และกันหลุดเข้า Git ทันที
 
 ---
 

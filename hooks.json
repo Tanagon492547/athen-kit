@@ -1,0 +1,23 @@
+{
+  "athen-guard": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/athen-guard.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/athen-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
