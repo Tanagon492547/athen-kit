@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "athen-kit",
+  "version": "1.0.0",
+  "description": "Personal AI coding and technical PM skill kit by athen.",
+  "owner": {
+    "name": "athen"
+  },
+  "plugins": [
+    {
+      "name": "athen-kit",
+      "description": "Two-stage athen-pm -> Approval -> athen-dev workflow with Ponytail-inspired decision ladder, mandatory componentization, dev-29 fallback machine rules, and extensible custom rules.",
+      "version": "1.0.0",
+      "author": {
+        "name": "athen"
+      },
+      "category": "development",
+      "source": "./"
+    }
+  ]
+}

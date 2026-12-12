@@ -1,0 +1,35 @@
+# PROJECT STATE — <PROJECT_NAME>
+
+> เอกสารติดตามสถานะงานแบบ Local (ห้าม commit ขึ้น Git — sync ขึ้น Google Drive เท่านั้น)
+
+## 📍 Current Stage
+- **Stage:** `<M1: Setup / Requirement / Implementation / QA / Deploy>`
+- **Active Branch:** `<branch-name>`
+- **Last Updated:** `<YYYY-MM-DD>`
+
+---
+
+## ✅ Active Checklist (งานที่กำลังทำ / งานค้าง)
+
+- [ ] `<งานที่ 1>`
+- [ ] `<งานที่ 2>`
+- [ ] `<งานที่ 3>`
+
+---
+
+## 🧱 Component & Architecture Decisions
+
+- `<บันทึกการตัดสินใจสำคัญของโปรเจกต์ + Component กลางที่แยกไว้>`
+
+---
+
+## 📝 Change Log (ล่าสุดอยู่บน)
+
+### `<YYYY-MM-DD>`
+- `<สรุปสิ่งที่ทำ/แก้ในรอบนี้>`
+
+---
+
+## ☁️ Drive Sync
+- **Folder / File ID:** `<GDRIVE_FILE_ID>`
+- **Sync Command:** `<เช่น lane-drive.sh update <FILE_ID> docs-state-work/PROJECT-STATE.md>`

@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.p12
+*.tsbuildinfo
+.omc/
+docs-state-work/
+*.tmp

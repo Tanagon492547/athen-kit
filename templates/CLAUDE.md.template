@@ -1,0 +1,63 @@
+# <PROJECT_NAME> — Project Working Rules
+
+> กฎการทำงานเฉพาะโปรเจกต์นี้สำหรับเอเธนส์และ AI Agent (เสริมจากกฎเครื่องและ `athen-kit` Skills)
+
+---
+
+## 1. เริ่มงานและจบงานทุกครั้ง (Session Protocol)
+
+1. **อ่าน `docs-state-work/PROJECT-STATE.md` ก่อนเริ่มงานเสมอ** (ถ้ามี) เพื่อจับ Stage ปัจจุบันและงานค้าง
+2. **รายงานสถานะในคำตอบแรกของ session:**
+   `📍 สถานะ: <stage> | งานค้าง: <จำนวน> ชิ้น | กำลังทำ: <อะไร>`
+3. **จบงานทุกชิ้น ต้อง:**
+   - อัปเดต `docs-state-work/PROJECT-STATE.md` (tick checklist + สิ่งที่เปลี่ยน + เลื่อน stage marker)
+   - Sync ขึ้น Google Drive (ถ้าตั้งค่าไว้):
+     `<DRIVE_SYNC_CMD> update <FILE_ID> docs-state-work/PROJECT-STATE.md`
+
+---
+
+## 2. Workflow ของทีม / Lane
+
+- **Flow มาตรฐาน:** `/athen-pm` (วิเคราะห์/ออกแบบ/วาง Component Map) → รอเอเธนส์ตอบ **"อนุมัติ"** → `/athen-dev` (ลงมือแก้โค้ด)
+- **Lane & Git Identity:** ทำงานเฉพาะ Lane `<LANE_NAME>` ห้ามสลับ identity แทน lane อื่น
+- **Branch Naming:** `<BRANCH_PATTERN>` (เช่น `feature/<milestone>-v<N>`)
+
+---
+
+## 3. สถาปัตยกรรมและมาตรฐานโค้ด (Architecture & Component Rules)
+
+- **API & Base URL:** `<เช่น API ทั้งหมดอยู่ใต้ /api/v1/*, frontend เรียก relative /api>`
+- **Environment & Secrets:** `<ตำแหน่งไฟล์ .env ของหน้าบ้าน/หลังบ้าน และไฟล์ secret นอก repo>`
+- **Database / Persistence:** `<เช่น Prisma + PostgreSQL เท่านั้น>`
+- **Code Organization (บังคับ):**
+  - สิ่งใดถูกใช้ตั้งแต่ **2 จุดขึ้นไป** → **ต้องแยกเป็น Component / Shared Module เสมอ**
+  - ไฟล์ใดเกิน **~200 บรรทัด** → **ต้องแยกตามหน้าที่เดียว (Single Responsibility)** เน้นอ่านง่าย แก้ง่าย
+- **UI & Security Hygiene:** `<เช่น ใช้ Semantic Design Tokens ห้าม hardcode สี, ห้ามหลุดชื่อ algorithm ภายในขึ้น UI>`
+
+---
+
+## 4. กฎความปลอดภัยและ Git (สืบทอดจากกฎเครื่อง)
+
+- Secrets เก็บเฉพาะนอก repo (`chmod 600`) — ห้ามหลุดเข้า repo / chat / commit
+- **ห้าม commit / push เอกสาร `docs-state-work/*` ขึ้น Git เด็ดขาด** (เก็บ Local + sync Drive เท่านั้น)
+- ทุกครั้งที่ commit ให้ stage เฉพาะไฟล์โค้ด/migration — ห้ามรวม `docs-state-work/*`, `.env`, `*.p12`, `tsconfig.build.tsbuildinfo`, `.omc/`
+- Commit / Push เมื่อเอเธนส์สั่งเท่านั้น · ห้ามเปิด GitHub Actions เอง
+
+---
+
+## 5. Runtime Ops (คำสั่งเฉพาะเครื่อง/โปรเจกต์)
+
+- **Build Command:** `<เช่น rm -f tsconfig.build.tsbuildinfo && npm run build>`
+- **Test / Check Command:** `<เช่น pnpm check / npm test>`
+- **Start / Restart Service:** `<คำสั่งสตาร์ตและวิธีหยุดโปรเซสเก่า>`
+
+---
+
+## 6. Dynamic Project Rules (กฎเพิ่มเติมเฉพาะโปรเจกต์นี้)
+
+> ใช้เก็บกฎเฉพาะหน้างานของโปรเจกต์นี้โดยไม่ไปกระทบโปรเจกต์อื่น (หากเป็นกฎส่วนตัวที่ใช้ทุกโปรเจกต์ ให้ลงใน `athen-kit/references/custom-rules.md`)
+
+| รหัสกฎ (Rule ID) | หมวดหมู่ (Category) | รายละเอียดกฎ (Rule Description) | สถานะ (Status) |
+| :--- | :--- | :--- | :--- |
+| `PROJ-001` | Architecture | *[ตัวอย่าง: ห้ามแก้ schema โดยตรงโดยไม่สร้าง migration]* | `PENDING` |
+| `PROJ-002` | Runtime / Ops | *[ตัวอย่าง: สตาร์ต backend ต้องส่ง env flag เฉพาะทุกครั้ง]* | `PENDING` |
