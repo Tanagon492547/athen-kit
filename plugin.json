@@ -1,4 +1,8 @@
 {
   "name": "athen-kit",
-  "author": "athen"
+  "author": {
+    "name": "Tanagon492547",
+    "url": "https://github.com/Tanagon492547"
+  },
+  "repository": "https://github.com/Tanagon492547/athen-kit"
 }

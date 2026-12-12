@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Personal AI coding and technical PM workflow kit by athen — two-stage athen-pm -> Approval -> athen-dev skills, component-first discipline, dev-29 fallback machine rules, and dynamic rule registry.",
   "author": {
-    "name": "athen"
+    "name": "Tanagon492547"
   },
+  "homepage": "https://github.com/Tanagon492547/athen-kit",
+  "repository": "https://github.com/Tanagon492547/athen-kit",
   "license": "MIT",
   "keywords": [
     "agent-skills",

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Personal AI coding and technical PM skill kit by athen.",
   "owner": {
-    "name": "athen"
+    "name": "Tanagon492547"
   },
   "plugins": [
     {
@@ -12,7 +12,7 @@
       "description": "Two-stage athen-pm -> Approval -> athen-dev workflow with Ponytail-inspired decision ladder, mandatory componentization, dev-29 fallback machine rules, and extensible custom rules.",
       "version": "1.0.0",
       "author": {
-        "name": "athen"
+        "name": "Tanagon492547"
       },
       "category": "development",
       "source": "./"

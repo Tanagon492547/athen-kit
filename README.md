@@ -51,13 +51,11 @@
 
 ## การติดตั้ง (Installation)
 
-> แทนที่ `<YOUR_GITHUB_USER>` ด้วยชื่อบัญชี GitHub ของคุณหลังจาก push repo นี้ขึ้น GitHub แล้ว
-
 ### 1. Clone แล้วรันสคริปต์ติดตั้ง (แนะนำ — รองรับ `git pull` อัปเดตอัตโนมัติ)
 
 #### Linux / macOS / Shared VM (`dev-29`)
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USER>/athen-kit.git ~/athen-kit
+git clone https://github.com/Tanagon492547/athen-kit.git ~/athen-kit
 cd ~/athen-kit
 
 # ติดตั้งลง ~/.claude/skills (และ ~/.gemini/config/skills อัตโนมัติถ้ามี)
@@ -69,7 +67,7 @@ cd ~/athen-kit
 
 #### Windows (PowerShell)
 ```powershell
-git clone https://github.com/<YOUR_GITHUB_USER>/athen-kit.git "$HOME\athen-kit"
+git clone https://github.com/Tanagon492547/athen-kit.git "$HOME\athen-kit"
 cd "$HOME\athen-kit"
 
 # ติดตั้งด้วย Directory Junction (อัปเดตตาม git pull อัตโนมัติ)
@@ -81,7 +79,7 @@ cd "$HOME\athen-kit"
 
 ### 2. ติดตั้งผ่าน Claude Code Plugin Marketplace
 ```text
-/plugin marketplace add <YOUR_GITHUB_USER>/athen-kit
+/plugin marketplace add Tanagon492547/athen-kit
 /plugin install athen-kit@athen-kit
 ```
 
@@ -91,7 +89,7 @@ cd "$HOME\athen-kit"
 
 ### 4. ติดตั้งเฉพาะ Skill ผ่าน `npx skills`
 ```bash
-npx skills add <YOUR_GITHUB_USER>/athen-kit
+npx skills add Tanagon492547/athen-kit
 ```
 
 ### 5. เริ่มโปรเจกต์ใหม่จาก Templates
@@ -165,6 +163,16 @@ athen-kit/
 │   └── install.ps1                    # สคริปต์ติดตั้ง Windows PowerShell
 ├── AGENTS.md                          # กฎแกนกลางสำหรับ IDE / Agent ทั่วไป
 ├── plugin.json                        # Antigravity native plugin manifest
+├── LICENSE                            # MIT License
 ├── .gitignore
 └── README.md
 ```
+
+---
+
+## License
+
+เผยแพร่ภายใต้ **[MIT License](./LICENSE)** — Copyright (c) 2026 **Tanagon492547 (athen)**
+
+> หมายเหตุ: สัญญาอนุญาต MIT ครอบคลุม Skills, Rules, Templates และ Scripts ในโปรเจกต์นี้ ส่วนภาพตัวละครโลโก้ใน `assets/` สงวนไว้เป็นตัวตนของโปรเจกต์ `athen-kit`
+
